@@ -43,6 +43,7 @@ Es werden hauptsächlich mit gehosteten Diensten gearbeitet. Der Grund ist, dass
 * User, welche zusätzlich in der Gruppe "AWN_Kontroller" sind, haben Kontrollreche -> sehen alle Punkte (entsprechender View wird beim Öffnen der App geladen). Ansonsten gibt es keine Unterschiede zum Erfasser.
 
 # Field Maps
+* Angaben zu Revier, Gemeinde, Waldabteilung und Koordinaten werden erfasst. Hingegen "create_group" wird nicht erfasst, wenn der User offline arbeitet.
 
 
 
