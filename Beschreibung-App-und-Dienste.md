@@ -34,3 +34,12 @@ Es werden hauptsächlich mit gehosteten Diensten gearbeitet. Der Grund ist, dass
 # Funktionen
 * Plättlinr wird automatisch berechnet (letzte Nr. + 1)
 * Spritzmittelprodukt wird automatisch vorgeschlagen (letztes verwendetes Mittel)
+
+# Spezialitäten
+* Da die Dienste ghostet sind, liegen die Daten nicht auf der DB. Somit gibt es keine Triggers. Die Daten zu Revier, Gemeinde, WA, etc. werden im Workflow erhoben (Change-Event Geometrie)
+
+# Berechtigungen
+* Nur User, welche in der Gruppe "AWN_PSM_Erfasser" sind, haben Zugriff auf die App und Dienste
+* User, welche zusätzlich in der Gruppe "AWN_Kontroller" sind, haben Kontrollreche -> sehen alle Punkte (entsprechender View wird beim Öffnen der App geladen). Ansonsten gibt es keine Unterschiede zum Erfasser.
+
+# Field Maps
