@@ -12,7 +12,7 @@ Es werden hauptsächlich mit gehosteten Diensten gearbeitet. Der Grund ist, dass
 (Editortracking aktiv, jeder sieht nur seine eigenen Features)
 * **Einzelanwendung/Application individuelle:** -> Def.Query auf Status "in Bearbeitung"
 * **Einzelanwendung (field maps)/Application individuelle (field maps):** -> keine Def-Query, jedoch werden nur die "In Bearbeitung" dargestellt. Grund: Diese Ebene wird in Field Maps verwendet und dort wird kein Def-Query unterstützt
-* **Einzelanwendung (alle)/Application individuelle (tous):** -> diese Ebenen werden für den View "**fschutz_psm_einzelanwendung_mischung_alle_de/fr_view**" verwendet. Sie werden bei den Kontrollern beim Öffnen der App hineingeladen
+* **Einzelanwendung (alle)/Application individuelle (tous):** -> diese Ebenen werden für den View "_fschutz_psm_einzelanwendung_mischung_alle_de/fr_view_" verwendet. Sie werden bei den Kontrollern beim Öffnen der App hineingeladen
 * **Spritzmittelmischung/Mélange de produits phytosanitaires**
 
 ## Fschutz_psm_editgrundl
@@ -21,3 +21,16 @@ Es werden hauptsächlich mit gehosteten Diensten gearbeitet. Der Grund ist, dass
 
 ## Fschutz_psm_grundl_de/fr
 * **Anwendung verboten:** -> zeigt, wo Spritzmitteleinsatz nicht erlaubt ist. Daten werden mittels FME-Workbench berechnet.
+
+# Hosted-Views
+## fschutz_psm_abgeschlossen_de
+(Editortracking aktiv, jeder sieht nur seine eigenen Punkte)
+* Wurde von Einzelanwendung (field maps) abgeleitet (fschutz_psm_editieren), weil dort kein Def-Query definiert ist. Innerhalb View wird aber ein Def-Query auf die abgeschlossenen erstellt (anwendstatus = 2)
+## fschutz_psm_einzelanwendung_mischung_alle_de/fr_view
+(Editortracking inaktiv, keine Def-Query)
+
+-> Wenn ein Kontroller die App öffnet, werden diese Ebenen geladen. Da keine Def-Query können die Kontroller alle Daten sehen
+
+# Funktionen
+* Plättlinr wird automatisch berechnet (letzte Nr. + 1)
+* Spritzmittelprodukt wird automatisch vorgeschlagen (letztes verwendetes Mittel)
