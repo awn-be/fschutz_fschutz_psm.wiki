@@ -1,3 +1,23 @@
-**App:**
+# App
 * Beim Laden der App prüft der Workflow "wf_fschutz_psm_loadlayer" ob der User ein Kontroller oder Erfasser ist und ob die DE- oder FR-App geöffnet wurde. Wenn Kontroller, dann lädt es die Ebene "Einzelanwendung (alle)" und die Tabelle "Spritzmittelmischung" hinein. Der Workflow ist bei der Karteninitialisierung (Ereignis>Karten initialisiert) hinterlegt
 * Die App beinhaltet zwei spezifische Tools (Spritzmittelrechner, Abschluss)
+
+<img width="240" height="117" alt="image" src="https://github.com/user-attachments/assets/6e4aebd6-1d62-4c33-a8a9-edf1100cec15" />
+
+Mit dem Tool "Abschluss" werden alle offenen Einzelanwendungen auf einmal abgeschlossen
+
+# Dienste
+Es werden hauptsächlich mit gehosteten Diensten gearbeitet. Der Grund ist, dass diese auch in Field Maps für die Offline-Erfassung genutzt werden können.
+## fschutz_psm_editieren
+(Editortracking aktiv, jeder sieht nur seine eigenen Features)
+* **Einzelanwendung/Application individuelle:** -> Def.Query auf Status "in Bearbeitung"
+* **Einzelanwendung (field maps)/Application individuelle (field maps):** -> keine Def-Query, jedoch werden nur die "In Bearbeitung" dargestellt. Grund: Diese Ebene wird in Field Maps verwendet und dort wird kein Def-Query unterstützt
+* **Einzelanwendung (alle)/Application individuelle (tous):** -> diese Ebenen werden für den View "**fschutz_psm_einzelanwendung_mischung_alle_de/fr_view**" verwendet. Sie werden bei den Kontrollern beim Öffnen der App hineingeladen
+* **Spritzmittelmischung/Mélange de produits phytosanitaires**
+
+## Fschutz_psm_editgrundl
+(Editortraking inaktiv)
+* **Spritzmittelprodukt:** -> Tabelle wird im Hintergrund für den Spritzmittelrechner verwendet, um Konzentrat, etc. abzufüllen
+
+## Fschutz_psm_grundl_de/fr
+* **Anwendung verboten:** -> zeigt, wo Spritzmitteleinsatz nicht erlaubt ist. Daten werden mittels FME-Workbench berechnet.
