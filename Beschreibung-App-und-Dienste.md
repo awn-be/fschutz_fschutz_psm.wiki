@@ -43,3 +43,9 @@ Es werden hauptsächlich mit gehosteten Diensten gearbeitet. Der Grund ist, dass
 * User, welche zusätzlich in der Gruppe "AWN_Kontroller" sind, haben Kontrollreche -> sehen alle Punkte (entsprechender View wird beim Öffnen der App geladen). Ansonsten gibt es keine Unterschiede zum Erfasser.
 
 # Field Maps
+
+
+
+# FME
+* Die **Verbotszonen** wurden mit folgendem Workbench aufbereitet: "K:\GIS_THEMEN\FSCHUTZ\PSM\2027\fme\fschutz_psm_grundl.fmw"
+* Täglich wird ein **Backup** erstellt. Dazu ist folgender Workbench auf dem FME-Server publiziert: "fschutz_psm_backup"
